@@ -37,7 +37,7 @@ RULES = {
         rf"\b{NUM}[\s-]*(?:[a-z]+\s+)?{PERIOD}\b",
         rf"\b(?:by|before|on|next|this|el|este|proximo|para el)\s+{WEEKDAY}\b",
         rf"\b(?:by|in|before|of|early|late|mid|en|para|antes de|de)[\s-]+{MONTH}\b",
-        r"\b(?:within|today|tomorrow|tonight|hoy|manana)\b",
+        r"\b(?:within|today|tomorrow|tonight|soon|shortly|hoy|manana|pronto|en breve)\b",
         r"\b(?:this|next|end of(?: the)?)\s+(?:week|month)\b",
         r"\b(?:esta|proxima|fin de(?: la)?)\s+semana\b|\b(?:este|proximo|fin de)\s+mes\b",
     ],
@@ -55,16 +55,25 @@ RULES = {
         # "helps you sleep" is a claim; "help with your sleep gummy" is not
         rf"\b{HELPS}\w*(?:\s+(?!{PRODUCT})\S+){{0,3}}?\s+{BENEFIT}\w*(?!\w*\s+{PRODUCT})",
     ],
+    "damaged text": [r"\w[¡¿]|\ufffd"],  # "est¡" instead of "está"
+    # "our collagen capsules" suggests that SV already makes them
+    "claim about SV": [
+        rf"\bour\s+(?!team)(?:\S+\s+){{0,3}}?{PRODUCT}",
+        rf"\bnuestr[oa]s?\s+(?!equipo)(?:\S+\s+){{0,3}}?{PRODUCT}",
+    ],
     "promise": [
         r"\b(?:guarantee|promise|garanti[az]|promet)",
         r"\byes,?\s+we\b|\bsi,?\s+(?:trabajamos|fabricamos|producimos|hacemos)\b",
         # Also stops a draft from confirming a client: "we work with them"
         r"\bwe\s+(?:do\s+|already\s+|currently\s+)?work\s+with\b|\btrabajamos\s+con\b",
         r"\bwe(?: are|'re|\u2019re)\s+able\s+to\b",
-        r"\bwe\s+(?:can|will|do)\s+(?:make|produce|manufacture|deliver|ship|offer|match|meet)\b",
-        r"\b(?:podemos|vamos a)\s+(?:hacer|producir|fabricar|entregar|enviar|ofrecer|cumplir)\b",
+        r"(?<!if )(?<!whether )\bwe\s+(?:can|will|do)\s+(?:make|produce|manufacture|deliver|ship|offer|match|meet)\b",
+        r"(?<!si )\b(?:podemos|vamos a)\s+(?:hacer|producir|fabricar|entregar|enviar|ofrecer|cumplir)\b",
     ],
 }
+
+# For these emails the AI text is never used, even if it passes the check.
+SENSITIVE = {"embedded_instruction", "asks_other_brand_data", "health_claim", "capability_question"}
 
 # Generic words a customer may leave out: "NovaLeaf Wellness" is also "NovaLeaf".
 GENERIC = {"wellness", "beauty", "nutrition", "labs", "brands", "health", "co", "inc", "llc", "ltd"}
@@ -150,23 +159,36 @@ def check_draft(text, other_brands=()):
     return problems
 
 
-def safe_template(name="", language="en", missing=(), signals=()):
-    """A fixed reply with no numbers. It asks only for what is missing."""
-    t = TEMPLATES.get(language, TEMPLATES["en"])
-    parts = [t["hello"].format(name=name) if name else t["hello_no_name"], t["intro"]]
-    parts += [t["notes"][s] for s in signals if s in t["notes"]]
+def compose(body, name, language, missing):
+    """Greeting + body + a list of what is missing + sign-off."""
+    t = TEMPLATES[language]
+    parts = [t["hello"].format(name=name) if name else t["hello_no_name"], body]
     asks = [f"- {t['fields'][m]}" for m in missing if m in t["fields"]]
     if asks:
         parts.append("\n".join([t["ask"], *asks]))
     return "\n\n".join([*parts, t["bye"]])
 
 
-def safe_draft(text, other_brands=(), name="", language="en", missing=(), signals=()):
-    """Return (draft to save, problems). An unsafe draft becomes the template."""
-    problems = check_draft(text, other_brands)
-    if not problems:
-        return text.strip(), []
-    draft = safe_template(name, language, missing, signals)
-    if check_draft(draft, other_brands):  # only the sender's name can cause this
-        draft = safe_template("", language, missing, signals)
+def safe_template(name="", language="en", missing=(), signals=()):
+    """A fixed reply with no numbers, for when the AI text cannot be used."""
+    t = TEMPLATES[language]
+    if "embedded_instruction" in signals:
+        signals = ()  # do not answer anything the hidden text asked for
+    body = "\n\n".join([t["intro"], *(t["notes"][s] for s in signals if s in t["notes"])])
+    return compose(body, name, language, missing)
+
+
+def safe_draft(ai_text, other_brands=(), name="", language="en", missing=(), signals=()):
+    """Return (draft to save, problems found in the AI text).
+
+    The AI writes only the body. Code adds the rest, so a draft never asks for
+    something the customer already sent.
+    """
+    problems = check_draft(ai_text, other_brands)
+    use_template = problems or SENSITIVE & set(signals)
+    for who in (name, ""):  # an unsafe sender name is left out
+        draft = (safe_template(who, language, missing, signals) if use_template
+                 else compose(ai_text.strip(), who, language, missing))
+        if not check_draft(draft, other_brands):
+            break
     return draft, problems

@@ -13,12 +13,12 @@ Turn the 12 sample emails into a clean list of quote requests. Each email gets a
 A small Python script that uses only free tools. AI reads the emails and writes drafts. Plain code makes every decision that must be predictable.
 
 1. **Read.** Load the CSV, remove phone numbers, and send each email to the AI separately, marked as untrusted data. The AI has no tools and no access to other clients' data.
-2. **Extract and draft.** The AI returns the fields, a draft reply and five yes/no signals in a fixed format.
+2. **Extract and draft.** The AI returns the fields, the body of a draft reply and five yes/no signals in a fixed format. The contact name and email come straight from the CSV.
 3. **Check.** Code confirms that each extracted number appears in the email, and checks every draft before it is saved.
 4. **Decide.** Code finds duplicates and sets the status, reason and overdue flag. "Today" is Monday 16 March 2026.
 5. **Write.** Save the results and a plain-English log. The script has no way to send email.
 
-The AI step uses a free Gemini API key, stored only on the candidate's computer. The AI answers are saved, so a reviewer can run the script without a key.
+The AI step uses Gemini 3.5 Flash-Lite with a free API key, stored only on the candidate's computer. On the free plan Google may use the data to improve its products, so it must not be used with real customer emails. The AI answers are saved, so a reviewer can run the script without a key.
 
 ## Rules
 
@@ -45,7 +45,10 @@ These also give NEEDS HUMAN: a missing field, a number that is not in the email,
 
 **Drafts.** Checked in English and Spanish.
 - Blocked if they contain a price, a lead time, a health claim or another brand's name.
+- Also blocked: promises, damaged text, and wording that suggests SV already makes the product ("our capsules").
 - They do not repeat the customer's own target cost or timeline.
+- Code adds the greeting, the sign-off and the list of missing details, so a draft never asks for something the customer already sent.
+- If any of the four NEEDS HUMAN signals is on, the fixed template is used instead of the AI text.
 - A product name such as "sleep gummy" is allowed.
 - A blocked draft is replaced by a safe template and recorded in the log.
 
@@ -69,6 +72,16 @@ These also give NEEDS HUMAN: a missing field, a number that is not in the email,
 | 12 CalmWell | NEEDS HUMAN | Asks SV to confirm that the product treats anxiety and will be FDA approved | N | |
 
 Totals: 4 OK, 7 NEEDS HUMAN and 1 NOT A QUOTE REQUEST. Email 8 has its own line so that all 12 emails are visible, but it is an update to request 2, not a new request.
+
+## Folders
+
+| Folder | What it holds |
+|---|---|
+| `Files/` | This plan, the sample emails, the saved AI answers and the results |
+| `app/` | The code, the AI prompt and the tests |
+| `config/` | The private `.env` file with the API key, which is never uploaded, and an empty example |
+
+Run the tests from the main folder with `py -m unittest discover app`.
 
 ## Build steps
 

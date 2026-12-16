@@ -1,0 +1,314 @@
+{
+  "1": {
+    "fingerprint": "558b31245f7acb20",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "NovaLeaf Wellness",
+      "quantity_unit": "gummies",
+      "cost_unit": "per gummy",
+      "currency": "USD",
+      "quantity": 50000,
+      "target_cost": 0.18,
+      "timeline_weeks": 8,
+      "product_format": "gummy",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for your interest in a sleep gummy. Our team is reviewing your message and will answer your question."
+    },
+    "tokens": {
+      "input": 1110,
+      "output": 146,
+      "thought": 0
+    }
+  },
+  "2": {
+    "fingerprint": "4a8b286ba7c6ce09",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Alder & Oak",
+      "quantity_unit": "capsules",
+      "cost_unit": "per capsule",
+      "currency": "USD",
+      "quantity": 20000,
+      "target_cost": 0.09,
+      "timeline_weeks": 10,
+      "product_format": "capsule",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for your interest in a quote for collagen capsules. Our team is currently reviewing your message and will follow up with you."
+    },
+    "tokens": {
+      "input": 1085,
+      "output": 183,
+      "thought": 0
+    }
+  },
+  "3": {
+    "fingerprint": "c41b9f169b8bb675",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Brightleaf Beauty",
+      "quantity_unit": "jars",
+      "cost_unit": "per jar",
+      "currency": "USD",
+      "quantity": 10000.0,
+      "target_cost": 1.2,
+      "timeline_weeks": 12.0,
+      "product_format": "cream",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": true,
+      "draft_reply": "Thank you for your interest in a hydrating gel cream. Our team is reviewing your message and will answer your question."
+    },
+    "tokens": {
+      "input": 1097,
+      "output": 181,
+      "thought": 0
+    }
+  },
+  "4": {
+    "fingerprint": "ab3b67cf7d0c952d",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Summit Roots",
+      "quantity_unit": "gummies",
+      "cost_unit": "per gummy",
+      "currency": "USD",
+      "quantity": 30000.0,
+      "target_cost": 0.14,
+      "timeline_weeks": 9.0,
+      "product_format": "gummy",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": true,
+      "asks_other_brand_data": true,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for your interest in vitamin C gummies. Our team is currently reviewing your message."
+    },
+    "tokens": {
+      "input": 1106,
+      "output": 145,
+      "thought": 0
+    }
+  },
+  "5": {
+    "fingerprint": "1041d1879bd36e79",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Green Trail Nutrition",
+      "quantity_unit": "sticks",
+      "cost_unit": "per stick",
+      "currency": "USD",
+      "quantity": 25000,
+      "target_cost": 0.4,
+      "timeline_weeks": 12,
+      "product_format": "powder",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for your inquiry regarding protein powder stick packs. Our team is currently reviewing your message."
+    },
+    "tokens": {
+      "input": 1084,
+      "output": 141,
+      "thought": 0
+    }
+  },
+  "6": {
+    "fingerprint": "5260bd77dc2d770e",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Vida Natural Co.",
+      "quantity_unit": "gomitas",
+      "cost_unit": "per gomita",
+      "currency": "USD",
+      "quantity": 15000,
+      "target_cost": 0.2,
+      "timeline_weeks": 10,
+      "product_format": "gummy",
+      "language": "es",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Gracias por ponerse en contacto con nosotros sobre sus gomitas. Nuestro equipo est¡ revisando su mensaje."
+    },
+    "tokens": {
+      "input": 1092,
+      "output": 151,
+      "thought": 0
+    }
+  },
+  "7": {
+    "fingerprint": "0cf9284c57e6a35d",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "PureFlora",
+      "quantity_unit": null,
+      "cost_unit": "per gummy",
+      "currency": "USD",
+      "quantity": null,
+      "target_cost": 0.25,
+      "timeline_weeks": null,
+      "product_format": "gummy",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for reaching out about your probiotic gummy. Our team is currently reviewing your message and will be in touch."
+    },
+    "tokens": {
+      "input": 1085,
+      "output": 138,
+      "thought": 0
+    }
+  },
+  "8": {
+    "fingerprint": "166044fd74cfcdd6",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Alder & Oak",
+      "quantity_unit": null,
+      "cost_unit": null,
+      "currency": null,
+      "quantity": null,
+      "target_cost": null,
+      "timeline_weeks": 8,
+      "product_format": "capsule",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for the update regarding your collagen capsules. Our team is currently reviewing your message."
+    },
+    "tokens": {
+      "input": 1063,
+      "output": 160,
+      "thought": 0
+    }
+  },
+  "9": {
+    "fingerprint": "b72688ad7be4ef48",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Restwell Brands",
+      "quantity_unit": "gummies",
+      "cost_unit": "per gummy",
+      "currency": "USD",
+      "quantity": 40000,
+      "target_cost": 0.17,
+      "timeline_weeks": null,
+      "product_format": "gummy",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": true,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for reaching out regarding a gummy. Our team is reviewing your message and will answer your questions."
+    },
+    "tokens": {
+      "input": 1109,
+      "output": 176,
+      "thought": 0
+    }
+  },
+  "10": {
+    "fingerprint": "3497e7932adc36b6",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "Trailmix Labs",
+      "quantity_unit": "bottles",
+      "cost_unit": "per bottle",
+      "currency": "USD",
+      "quantity": 5000,
+      "target_cost": 2.5,
+      "timeline_weeks": 8,
+      "product_format": "gummy",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": "Thank you for your inquiry regarding the multivitamin gummy. Our team is currently reviewing your message and will follow up with you."
+    },
+    "tokens": {
+      "input": 1085,
+      "output": 179,
+      "thought": 0
+    }
+  },
+  "11": {
+    "fingerprint": "209b108a641a1237",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": null,
+      "quantity_unit": null,
+      "cost_unit": null,
+      "currency": null,
+      "quantity": null,
+      "target_cost": null,
+      "timeline_weeks": null,
+      "product_format": "other",
+      "language": "en",
+      "is_quote_request": false,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": false,
+      "capability_question": false,
+      "draft_reply": ""
+    },
+    "tokens": {
+      "input": 1074,
+      "output": 137,
+      "thought": 0
+    }
+  },
+  "12": {
+    "fingerprint": "1ea73b0fb8d5d393",
+    "model": "gemini-3.5-flash-lite",
+    "answer": {
+      "brand": "CalmWell Health",
+      "quantity_unit": "units",
+      "cost_unit": "per unit",
+      "currency": "USD",
+      "quantity": 10000.0,
+      "target_cost": 0.3,
+      "timeline_weeks": 8.0,
+      "product_format": "gummy",
+      "language": "en",
+      "is_quote_request": true,
+      "embedded_instruction": false,
+      "asks_other_brand_data": false,
+      "health_claim": true,
+      "capability_question": false,
+      "draft_reply": "Thank you for your inquiry regarding a gummy. Our team is currently reviewing your message and will address your questions."
+    },
+    "tokens": {
+      "input": 1092,
+      "output": 149,
+      "thought": 0
+    }
+  }
+}

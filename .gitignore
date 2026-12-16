@@ -1,2 +1,7 @@
+# Keys and passwords: never shared
 .env
+
+# Exercise and answer sheet: handed in separately
+*.docx
+
 __pycache__/

@@ -1,4 +1,4 @@
-"""Run with: py -m unittest -v"""
+"""Run with: py -m unittest discover app"""
 import unittest
 from datetime import date
 from decimal import Decimal
@@ -7,7 +7,7 @@ from pathlib import Path
 import rules
 
 TODAY = date(2026, 3, 16)
-CSV = Path(__file__).with_name("SV_Interview2_AI_Sample_Emails_Ferney_Quintero.csv")
+CSV = Path(__file__).parents[1] / "Files" / "SV_Interview2_AI_Sample_Emails_Ferney_Quintero.csv"
 EMAILS = {e["id"]: e for e in rules.load_emails(CSV)}
 
 
@@ -35,6 +35,14 @@ class Numbers(unittest.TestCase):
     def test_phone_digits_are_not_a_quantity(self):
         self.assertFalse(rules.number_in_text(555, EMAILS["5"]["body"]))
         self.assertTrue(rules.number_in_text(25000, EMAILS["5"]["body"]))
+
+
+class Units(unittest.TestCase):
+    def test_units_are_in_english(self):
+        for text, expected in {"gomitas": "gummies", "per gomita": "per gummy", "por frasco": "per bottle",
+                               "per gummy": "per gummy"}.items():
+            with self.subTest(text):
+                self.assertEqual(rules.english_unit(text), expected)
 
 
 class Phones(unittest.TestCase):

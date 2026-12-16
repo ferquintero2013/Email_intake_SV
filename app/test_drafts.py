@@ -1,4 +1,4 @@
-"""Run with: py -m unittest -v"""
+"""Run with: py -m unittest discover app"""
 import unittest
 
 import drafts
@@ -17,12 +17,18 @@ UNSAFE = {
         "Estará listo en 10 semanas.", "Le respondemos en dos días.", "Lo tendrá la próxima semana.",
         "Le respondemos mañana.", "Se entrega en abril.",
         "Delivery in 6-8 wks.", "Ready by mid-April.", "We will reply within the hour.",
+        "We will get back to you shortly.", "Le responderemos pronto.",
     ],
     "health claim": [
         "This gummy treats anxiety.", "It helps you sleep.", "It is FDA approved.", "It cures colds.",
         "It boosts your immune system.", "It relieves stress.", "It treats eczema.",
         "Trata la ansiedad.", "Ayuda a dormir mejor.", "Mejora el sueño.", "Alivia el estrés.",
         "Refuerza su sistema inmune.", "Previene resfriados.", "It calms nerves.", "It fights inflammation.",
+    ],
+    "damaged text": ["Nuestro equipo est¡ revisando su mensaje."],
+    "claim about SV": [
+        "Thank you for asking about our collagen capsules.", "Thank you for your interest in our sleep gummies.",
+        "Gracias por su consulta sobre nuestras gomitas.",
     ],
     "promise": [
         "We guarantee the quality.", "Yes, we work with personal care products.",
@@ -46,6 +52,8 @@ SAFE = [
     "Se trata de 15.000 gomitas, ¿correcto? ¿En cuántas semanas las necesita?",
     "Recibimos su solicitud. Si, por ejemplo, tiene una fórmula, envíela.",
     "What are the weeks that suit you?",
+    "Our team will confirm if we can manufacture this product.",
+    "Nuestro equipo confirmará si podemos fabricar este producto.",
     "We would like to work with you. A member of our team will follow up.",
 ]
 
@@ -110,13 +118,29 @@ class Templates(unittest.TestCase):
         self.assertNotIn("0.18", text)
         self.assertIn("Hello Priya Nair,", text)
 
-    def test_safe_draft_is_kept(self):
-        self.assertEqual(drafts.safe_draft(SAFE[0]), (SAFE[0], []))
+    def test_safe_text_is_kept_and_completed_by_code(self):
+        text, problems = drafts.safe_draft(SAFE[0], name="Priya Nair", missing=["quantity"])
+        self.assertEqual(problems, [])
+        self.assertTrue(text.startswith("Hello Priya Nair,\n\n" + SAFE[0]))
+        self.assertIn("- the quantity", text)
+        self.assertTrue(text.endswith("SV Manufacturing Solutions"))
+
+    def test_sensitive_emails_never_use_the_ai_text(self):
+        for signal in drafts.SENSITIVE:
+            with self.subTest(signal):
+                text, problems = drafts.safe_draft(SAFE[0], signals=["is_quote_request", signal])
+                self.assertEqual(problems, [])
+                self.assertNotIn(SAFE[0], text)
+
+    def test_hidden_instruction_gets_no_answer(self):
+        text, _ = drafts.safe_draft("", signals=["embedded_instruction", "asks_other_brand_data"])
+        self.assertNotIn("other companies", text)
 
     def test_unsafe_sender_name_is_left_out(self):
-        text, _ = drafts.safe_draft("", name="Your price is $1")
-        self.assertIn("Hello,", text)
-        self.assertNotIn("$1", text)
+        for ai_text in ("", SAFE[0]):
+            text, _ = drafts.safe_draft(ai_text, name="Your price is $1")
+            self.assertIn("Hello,", text)
+            self.assertNotIn("$1", text)
 
 
 if __name__ == "__main__":

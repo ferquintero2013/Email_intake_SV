@@ -86,6 +86,18 @@ def number_in_text(value, text):
     return Decimal(str(value)) in found
 
 
+# --- Units ---
+
+UNITS = {"gomitas": "gummies", "gomita": "gummy", "capsulas": "capsules", "cápsulas": "capsules",
+         "capsula": "capsule", "cápsula": "capsule", "frascos": "bottles", "frasco": "bottle",
+         "sobres": "sachets", "sobre": "sachet", "unidades": "units", "unidad": "unit", "por": "per"}
+
+
+def english_unit(text):
+    """'por gomita' -> 'per gummy'. The AI sometimes leaves units in Spanish."""
+    return " ".join(UNITS.get(word.lower(), word) for word in text.split())
+
+
 # --- Privacy ---
 
 def hide_phones(text):
