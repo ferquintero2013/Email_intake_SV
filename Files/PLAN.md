@@ -1,8 +1,7 @@
 # Build Plan: Quote Inbox Intake
 
-**Exercise:** SV Manufacturing Solutions, Interview 2, AI & Automation Systems Engineer
-**Candidate:** Ferney Quintero
-**Status:** Approved with changes, included below
+**Exercise:** SV Manufacturing Solutions
+**Status:** Approved by Ferney with changes, included below
 
 ## Goal
 
