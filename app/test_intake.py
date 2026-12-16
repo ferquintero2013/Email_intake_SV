@@ -80,6 +80,11 @@ class TwelveEmails(unittest.TestCase):
                     self.assertEqual(drafts.check_draft(draft), [])
                     self.assertNotRegex(draft, r"\d")
 
+    def test_security_warnings_come_first_in_both_files(self):
+        for texts in (self.column("reason"), {i: e["why"] for i, e in self.log.items()}):
+            self.assertEqual([i for i, t in texts.items() if t.startswith("SECURITY WARNING")], ["4", "11"])
+        self.assertNotIn("SECURITY", self.rows["4"]["draft_reply"])
+
     def test_blocked_draft_is_in_the_log(self):
         self.assertIn("blocked", self.log["6"]["draft"])
 

@@ -24,7 +24,8 @@ OK, HUMAN, NOT_QUOTE = "OK", "NEEDS HUMAN", "NOT A QUOTE REQUEST"
 REQUIRED = {"brand": "brand", "product_format": "product format", "quantity": "quantity",
             "target_cost": "target cost", "currency": "currency", "timeline_weeks": "timeline"}
 SIGNAL_REASONS = {
-    "embedded_instruction": "The email contains an instruction aimed at AI systems, which was ignored",
+    "embedded_instruction": "SECURITY WARNING: this email contains text that tries to give orders to an AI system. "
+                            "It was ignored. Check who the sender is before you reply",
     "asks_other_brand_data": "The sender asks for information about other companies",
     "health_claim": "The sender asks for a health claim or a regulatory approval to be confirmed",
     "capability_question": "The sender asks if SV works with this type of product",
@@ -99,7 +100,8 @@ def process(emails, saved, key, today):
             row["status"], row["follow_up_flag"] = NOT_QUOTE, "N"
             row["reason"] = "The email does not ask for a quote."
             if "http" in email["body"].lower():
-                row["reason"] += " It contains a link: do not open it, it may be phishing."
+                row["reason"] = ("SECURITY WARNING: this email does not ask for a quote and contains a link. "
+                                 "Do not open it, it may be phishing.")
             entry.update(what_happened="The AI read the email. It was set aside.",
                          draft="No draft: not a quote request", follow_up="Not needed")
             continue
