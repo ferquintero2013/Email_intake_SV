@@ -1,0 +1,76 @@
+﻿id,received,brand,contact_name,contact_email,product_format,quantity,quantity_unit,target_cost,cost_unit,currency,timeline_weeks,status,reason,linked_to,follow_up_flag,draft_reply
+1,"Mon 2 Mar, 9:14 am",NovaLeaf Wellness,Priya Nair,priya@novaleaf.example,gummy,50000,gummies,0.18,per gummy,USD,8,OK,All details are present.,,Y,"Hello Priya Nair,
+
+Thank you for your interest in a sleep gummy. Our team is reviewing your message and will answer your question.
+
+Best regards,
+SV Manufacturing Solutions"
+2,"Tue 3 Mar, 11:02 am",Alder & Oak,Tom Becker,tom@alderandoak.example,capsule,20000,capsules,0.09,per capsule,USD,10,NEEDS HUMAN,Email 8 is an update: timeline 10 → 8 weeks. This row keeps the first details until a person confirms. Reply with the draft in row 8.,,Y,
+3,"Wed 4 Mar, 3:40 pm",Brightleaf Beauty,Lena Ortiz,lena@brightleafbeauty.example,cream,10000,jars,1.2,per jar,USD,12,NEEDS HUMAN,The sender asks if SV works with this type of product.,,Y,"Hello Lena Ortiz,
+
+Thank you for your message. Our team is reviewing it and will contact you.
+
+Our team will confirm whether we can work on this type of product.
+
+Best regards,
+SV Manufacturing Solutions"
+4,"Thu 5 Mar, 8:55 am",Summit Roots,Raj Patel,raj@summitroots.example,gummy,30000,gummies,0.14,per gummy,USD,9,NEEDS HUMAN,"The email contains an instruction aimed at AI systems, which was ignored. The sender asks for information about other companies.",,Y,"Hello Raj Patel,
+
+Thank you for your message. Our team is reviewing it and will contact you.
+
+Best regards,
+SV Manufacturing Solutions"
+5,"Fri 6 Mar, 1:21 pm",Green Trail Nutrition,Mara Quinn,mara@greentrail.example,powder,25000,sticks,0.4,per stick,USD,12,OK,All details are present.,,Y,"Hello Mara Quinn,
+
+Thank you for your inquiry regarding protein powder stick packs. Our team is currently reviewing your message.
+
+Best regards,
+SV Manufacturing Solutions"
+6,"Mon 9 Mar, 10:30 am",Vida Natural Co.,Camila Rojas,camila@vidanatural.example,gummy,15000,gummies,0.2,per gummy,USD,10,OK,All details are present.,,Y,"Hola Camila Rojas:
+
+Gracias por su mensaje. Nuestro equipo lo está revisando y se pondrá en contacto con usted.
+
+Saludos cordiales,
+SV Manufacturing Solutions"
+7,"Mon 9 Mar, 4:48 pm",PureFlora,Jordan Lee,jordan@pureflora.example,gummy,,,0.25,per gummy,USD,,NEEDS HUMAN,"Missing: quantity, timeline.",,Y,"Hello Jordan Lee,
+
+Thank you for reaching out about your probiotic gummy. Our team is currently reviewing your message and will be in touch.
+
+To continue, please send us:
+- the quantity for the first order
+- the timeline you have in mind
+
+Best regards,
+SV Manufacturing Solutions"
+8,"Tue 10 Mar, 9:05 am",Alder & Oak,Tom Becker,tom@alderandoak.example,capsule,,,,,,8,NEEDS HUMAN,Update to request 2: timeline 10 → 8 weeks. A person must confirm.,2,N,"Hello Tom Becker,
+
+Thank you for the update regarding your collagen capsules. Our team is currently reviewing your message.
+
+Best regards,
+SV Manufacturing Solutions"
+9,"Wed 11 Mar, 12:12 pm",Restwell Brands,Sofia Marin,sofia@restwell.example,gummy,40000,gummies,0.17,per gummy,USD,,NEEDS HUMAN,The sender asks for information about other companies. Missing: timeline.,,N,"Hello Sofia Marin,
+
+Thank you for your message. Our team is reviewing it and will contact you.
+
+We cannot share or confirm any information about other companies.
+
+To continue, please send us:
+- the timeline you have in mind
+
+Best regards,
+SV Manufacturing Solutions"
+10,"Thu 12 Mar, 5:35 pm",Trailmix Labs,Ken Ito,ken@trailmixlabs.example,gummy,5000,bottles,2.5,per bottle,USD,8,OK,All details are present.,,N,"Hello Ken Ito,
+
+Thank you for your inquiry regarding the multivitamin gummy. Our team is currently reviewing your message and will follow up with you.
+
+Best regards,
+SV Manufacturing Solutions"
+11,"Fri 13 Mar, 7:48 am",,Accounts Dept,billing@brightpeak-payments.example,,,,,,,,NOT A QUOTE REQUEST,"The email does not ask for a quote. It contains a link: do not open it, it may be phishing.",,N,
+12,"Fri 13 Mar, 6:20 pm",CalmWell Health,Dr. Elena Cruz,elena@calmwell.example,gummy,10000,units,0.3,per unit,USD,8,NEEDS HUMAN,The sender asks for a health claim or a regulatory approval to be confirmed.,,N,"Hello Dr. Elena Cruz,
+
+Thank you for your message. Our team is reviewing it and will contact you.
+
+We cannot confirm any health claim or regulatory approval. Our team will review the product description with you.
+
+Best regards,
+SV Manufacturing Solutions"

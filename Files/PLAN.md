@@ -38,6 +38,7 @@ These also give NEEDS HUMAN: a missing field, a number that is not in the email,
 - The sender is compared by domain, or by full address for shared services such as Gmail.
 - The format comes from the body, or from the subject if the body does not name one.
 - The duplicate is linked to the first request, and a person confirms the change.
+- The customer gets one draft for both emails. It is in the row of the latest email.
 
 **Numbers.** US and Spanish styles are converted before they are compared: `15.000` is 15,000 and `0,20` is 0.20.
 
@@ -81,7 +82,7 @@ Totals: 4 OK, 7 NEEDS HUMAN and 1 NOT A QUOTE REQUEST. Email 8 has its own line 
 | `app/` | The code, the AI prompt and the tests |
 | `config/` | The private `.env` file with the API key, which is never uploaded, and an empty example |
 
-Run the tests from the main folder with `py -m unittest discover app`.
+From the main folder, run the workflow with `py app/intake.py` and the tests with `py -m unittest discover app`.
 
 ## Build steps
 
@@ -104,6 +105,10 @@ Work stops after each step so that the candidate can review the diff, run the te
 | `log.csv` | What happened to each email and why, including blocked drafts and AI failures |
 | Answer sheet | Parts A, C and D are written by the candidate |
 | Screen recording | 3 to 5 minutes, in English, made by the candidate |
+
+## Known limit
+
+Each run writes `results.csv` again. Changes made by hand in that file are lost, so reviewers should work on a copy.
 
 ## Out of scope
 
